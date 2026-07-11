@@ -1,0 +1,16 @@
+# Backend
+backend/target/
+backend/.idea/
+backend/*.iml
+backend/.mvn/
+backend/HELP.md
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/FerrePueblo.zip
+
+# General
+.DS_Store
+*.log

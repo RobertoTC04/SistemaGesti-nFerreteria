@@ -1,0 +1,78 @@
+<div class="d-flex" style="min-height: 100vh;">
+
+    <!-- MENÚ LATERAL -->
+    <div class="bg-dark text-white p-3 d-flex flex-column" style="width:250px; height:100vh; position: sticky; top: 0;">
+
+        <h4 class="text-center mb-4">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Ferretería
+        </h4>
+
+        <ul class="nav flex-column">
+
+            <!-- DASHBOARD -->
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white" routerLink="/dashboard">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <!-- PRODUCTOS -->
+            <li class="nav-item mb-2" *ngIf="tienePermiso('ver_productos')">
+                <a class="nav-link text-white" routerLink="/dashboard/productos" routerLinkActive="active">
+                    <i class="fa-solid fa-toolbox"></i>
+                    Productos
+                </a>
+            </li>
+
+            <!-- VENTAS -->
+            <li class="nav-item mb-2" *ngIf="tienePermiso('ver_ventas')">
+                <a class="nav-link text-white" routerLink="/dashboard/ventas" routerLinkActive="active">
+                    <i class="fa-solid fa-cash-register"></i>
+                    Ventas
+                </a>
+            </li>
+
+            <!-- COMPRAS -->
+            <li class="nav-item mb-2" *ngIf="tienePermiso('ver_compras')">
+                <a class="nav-link text-white" routerLink="/dashboard/compras" routerLinkActive="active">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Compras
+                </a>
+            </li>
+
+            <!-- CLIENTES -->
+            <li class="nav-item mb-2" *ngIf="tienePermiso('ver_clientes')">
+                <a class="nav-link text-white" routerLink="/dashboard/clientes" routerLinkActive="active">
+                    <i class="fa-solid fa-user"></i>
+                    Clientes
+                </a>
+            </li>
+
+            <!-- CONFIGURACIÓN -->
+            <li class="nav-item mb-2">
+                <a class="nav-link text-white">
+                    <i class="fa-solid fa-gears"></i>
+                    Configuración
+                </a>
+            </li>
+
+            <!-- ✅ CERRAR SESIÓN - Justo debajo de Configuración -->
+            <li class="nav-item mt-4 pt-2 border-top border-secondary" style="margin-top: 480px !important;">
+                <button class="btn btn-danger w-100 py-2" (click)="cerrarSesion()">
+                    <i class="fa-solid fa-sign-out-alt me-2"></i>
+                    Cerrar Sesión
+                </button>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="flex-grow-1 p-4 bg-light" style="min-height: 100vh;">
+        <router-outlet></router-outlet>
+    </div>
+
+</div>

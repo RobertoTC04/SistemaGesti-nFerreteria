@@ -1,0 +1,124 @@
+<div class="container">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="fa-solid fa-user-plus me-2"></i>
+                Registrar Cliente
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <form #formCliente="ngForm" (ngSubmit)="guardar(formCliente)">
+
+                <!-- DNI -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">DNI</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        [(ngModel)]="cliente.dni" 
+                        name="dni" 
+                        #dni="ngModel"
+                        required 
+                        minlength="8" 
+                        maxlength="8"
+                        placeholder="Ingrese DNI (8 dígitos)">
+                    <div *ngIf="dni.invalid && dni.touched" class="text-danger">
+                        El DNI es obligatorio y debe tener 8 dígitos
+                    </div>
+                </div>
+
+                <!-- Nombres -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nombres</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        [(ngModel)]="cliente.nombres" 
+                        name="nombres" 
+                        #nombres="ngModel"
+                        required 
+                        minlength="2"
+                        placeholder="Ingrese nombres">
+                    <div *ngIf="nombres.invalid && nombres.touched" class="text-danger">
+                        Los nombres son obligatorios (mínimo 2 caracteres)
+                    </div>
+                </div>
+
+                <!-- Apellidos -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Apellidos</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        [(ngModel)]="cliente.apellidos" 
+                        name="apellidos" 
+                        #apellidos="ngModel"
+                        required 
+                        minlength="2"
+                        placeholder="Ingrese apellidos">
+                    <div *ngIf="apellidos.invalid && apellidos.touched" class="text-danger">
+                        Los apellidos son obligatorios (mínimo 2 caracteres)
+                    </div>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Teléfono</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        [(ngModel)]="cliente.telefono" 
+                        name="telefono" 
+                        #telefono="ngModel"
+                        required
+                        placeholder="Ingrese teléfono">
+                    <div *ngIf="telefono.invalid && telefono.touched" class="text-danger">
+                        El teléfono es obligatorio
+                    </div>
+                </div>
+
+                <!-- Correo -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Correo</label>
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        [(ngModel)]="cliente.correo" 
+                        name="correo" 
+                        #correo="ngModel"
+                        required 
+                        email
+                        placeholder="Ingrese correo electrónico">
+                    <div *ngIf="correo.invalid && correo.touched" class="text-danger">
+                        Ingrese un correo electrónico válido
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <button 
+                        type="submit" 
+                        class="btn btn-primary" 
+                        [disabled]="formCliente.invalid">
+                        <i class="fa-solid fa-floppy-disk me-1"></i>
+                        Guardar Cliente
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-secondary" 
+                        (click)="cancelar()">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

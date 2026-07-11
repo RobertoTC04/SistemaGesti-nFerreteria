@@ -1,0 +1,122 @@
+<div class="container">
+
+    <div class="card shadow">
+
+        <!-- CAMBIO: bg-success → bg-primary -->
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+               {{ esEditar ? 'Editar Producto' : 'Registrar Producto' }}
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <form #formProducto="ngForm" (ngSubmit)="guardar(formProducto)">
+
+                <div class="mb-3">
+                    <label>Nombre</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        [(ngModel)]="producto.nombre" 
+                        name="nombre" 
+                        #nombre="ngModel" 
+                        minlength="2" 
+                        required>
+                    <div *ngIf="nombre.invalid && nombre.touched" class="text-danger">
+                        El nombre es obligatorio (mínimo 2 caracteres)
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Stock</label>
+                    <input 
+                        type="number" 
+                        class="form-control" 
+                        [(ngModel)]="producto.stock" 
+                        name="stock" 
+                        #stock="ngModel" 
+                        required 
+                        min="0">
+                    <div *ngIf="stock.touched && stock.invalid" class="text-danger">
+                        El stock es inválido (debe ser mayor o igual a 0)
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Precio de Venta</label>
+                    <input 
+                        type="number" 
+                        class="form-control" 
+                        [(ngModel)]="producto.precioVenta" 
+                        name="precioVenta" 
+                        #precioVenta="ngModel" 
+                        required 
+                        min="0.01" 
+                        step="0.01">
+                    <div *ngIf="precioVenta.touched && precioVenta.invalid" class="text-danger">
+                        El precio de venta es inválido (debe ser mayor a 0)
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Precio de Compra</label>
+                    <input 
+                        type="number" 
+                        class="form-control" 
+                        [(ngModel)]="producto.precioCompra" 
+                        name="precioCompra" 
+                        #precioCompra="ngModel" 
+                        required 
+                        min="0.01" 
+                        step="0.01">
+                    <div *ngIf="precioCompra.touched && precioCompra.invalid" class="text-danger">
+                        El precio de compra es inválido (debe ser mayor a 0)
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Descripción</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        [(ngModel)]="producto.descripcion" 
+                        name="descripcion" 
+                        #descripcion="ngModel">
+                </div>
+
+                <div class="mb-3">
+                    <label>Estado</label>
+                    <select 
+                        class="form-control" 
+                        [(ngModel)]="producto.estado" 
+                        name="estado" 
+                        required>
+                        <option value="ACTIVO">ACTIVO</option>
+                        <option value="INACTIVO">INACTIVO</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-end gap-3">
+                    <!-- CAMBIO: btn-success → btn-primary -->
+                    <button 
+                        type="submit" 
+                        class="btn btn-primary" 
+                        [disabled]="formProducto.invalid">
+                        Guardar
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-secondary" 
+                        routerLink="/dashboard/productos">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
