@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +30,8 @@ export class Header implements OnInit {
 
   constructor(
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {}
@@ -63,14 +65,19 @@ export class Header implements OnInit {
   }
 
   validarLogin(): void {
-    const loginExitoso = this.authService.login(this.usuario, this.password);
-
-    if (loginExitoso) {
-      this.cerrarLogin();
-      this.router.navigate(['/dashboard']);
-    } else {
-      this.errorMessage = 'Usuario o contraseña incorrectos';
-    }
+    this.errorMessage = '';
+    this.authService.login(this.usuario, this.password).subscribe({
+      next: () => {
+        this.cerrarLogin();
+        this.router.navigate(['/dashboard']);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage = error.status === 401 || error.status === 400
+          ? 'Usuario o contraseña incorrectos'
+          : 'No se pudo conectar con el servidor';
+        this.cdr.markForCheck();
+      }
+    });
   }
 
   olvidoPassword(): void {
@@ -82,22 +89,8 @@ export class Header implements OnInit {
   }
 
   cambiarPassword(): void {
-    // Verificar que el usuario existe
-    const usuario = this.authService.buscarUsuario(this.usuarioCambio);
-    
-    if (!usuario) {
-      alert('El usuario no existe');
-      return;
-    }
-
-    // Verificar contraseña actual
-    if (this.passwordActual !== usuario.contraseña) {
-      alert('La contraseña actual es incorrecta');
-      return;
-    }
-
-    if (this.passwordNueva.trim() === '') {
-      alert('Ingrese una nueva contraseña');
+    if (this.passwordNueva.trim().length < 6) {
+      alert('La nueva contraseña debe tener al menos 6 caracteres');
       return;
     }
 
@@ -106,22 +99,22 @@ export class Header implements OnInit {
       return;
     }
 
-    // Cambiar la contraseña
-    const cambioExitoso = this.authService.cambiarPassword(
-      this.usuarioCambio,
-      this.passwordNueva
-    );
-
-    if (cambioExitoso) {
-      alert('Contraseña cambiada correctamente');
-      this.usuarioCambio = '';
-      this.passwordActual = '';
-      this.passwordNueva = '';
-      this.confirmarPassword = '';
-      this.mostrarCambioPassword = false;
-    } else {
-      alert('Error al cambiar la contraseña');
-    }
+    this.authService.cambiarPassword(this.usuarioCambio, this.passwordActual, this.passwordNueva).subscribe({
+      next: () => {
+        alert('Contraseña cambiada correctamente');
+        this.usuarioCambio = '';
+        this.passwordActual = '';
+        this.passwordNueva = '';
+        this.confirmarPassword = '';
+        this.mostrarCambioPassword = false;
+        this.cdr.markForCheck();
+      },
+      error: (error: HttpErrorResponse) => {
+        alert(error.status === 401
+          ? 'El usuario o la contraseña actual son incorrectos'
+          : 'No se pudo cambiar la contraseña');
+      }
+    });
   }
 
   cerrarSesion(): void {

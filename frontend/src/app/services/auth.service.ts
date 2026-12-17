@@ -1,9 +1,10 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
+import { Observable, tap } from 'rxjs';
 
 export interface Usuario {
     idUsuario: number;
     nombreUsuario: string;
-    contraseña: string;
     nombres: string;
     apellidos: string;
     correo: string;
@@ -15,35 +16,26 @@ export interface Usuario {
 })
 export class AuthService {
 
-  private usuarios: Usuario[] = [
-    { idUsuario: 1, nombreUsuario: 'Administrador', contraseña: '123', nombres: 'Juan', apellidos: 'Perez', correo: 'admin@ferrepueblo.com', rol: 'ADMINISTRADOR' },
-    { idUsuario: 2, nombreUsuario: 'Gerente', contraseña: '123', nombres: 'Carlos', apellidos: 'Lopez', correo: 'gerente@ferrepueblo.com', rol: 'GERENTE' },
-    { idUsuario: 3, nombreUsuario: 'Vendedor', contraseña: '123', nombres: 'Pedro', apellidos: 'Garcia', correo: 'vendedor@ferrepueblo.com', rol: 'VENDEDOR' },
-    { idUsuario: 4, nombreUsuario: 'AsistenteCompra', contraseña: '123', nombres: 'Maria', apellidos: 'Torres', correo: 'asistente@ferrepueblo.com', rol: 'ASISTENTE_COMPRA' },
-    { idUsuario: 5, nombreUsuario: 'Almacenero', contraseña: '123', nombres: 'Luis', apellidos: 'Ramirez', correo: 'almacenero@ferrepueblo.com', rol: 'ALMACENERO' }
-  ];
-
+  private apiUrl = 'http://localhost:8080/api/auth';
   private usuarioActual = signal<Usuario | null>(null);
 
-  constructor() {
+  constructor(private http: HttpClient) {
     const session = localStorage.getItem('usuarioActual');
     if (session) {
-      this.usuarioActual.set(JSON.parse(session));
+      // Descarta la contraseña que guardaban las sesiones de versiones anteriores
+      const { contraseña, ...usuario } = JSON.parse(session);
+      this.guardarSesion(usuario);
     }
   }
 
-  login(username: string, password: string): boolean {
-    const usuario = this.usuarios.find(u => 
-      u.nombreUsuario === username && u.contraseña === password
-    );
+  login(nombreUsuario: string, password: string): Observable<Usuario> {
+    return this.http
+      .post<Usuario>(`${this.apiUrl}/login`, { nombreUsuario, password })
+      .pipe(tap(usuario => this.guardarSesion(usuario)));
+  }
 
-    if (usuario) {
-      this.usuarioActual.set(usuario);
-      localStorage.setItem('usuarioActual', JSON.stringify(usuario));
-      localStorage.setItem('idUsuario', String(usuario.idUsuario));
-      return true;
-    }
-    return false;
+  cambiarPassword(nombreUsuario: string, passwordActual: string, passwordNueva: string): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/password`, { nombreUsuario, passwordActual, passwordNueva });
   }
 
   logout(): void {
@@ -52,7 +44,13 @@ export class AuthService {
     localStorage.removeItem('idUsuario');
   }
 
-  // ✅ MÉTODO PARA OBTENER EL USUARIO ACTUAL
+  private guardarSesion(usuario: Usuario): void {
+    this.usuarioActual.set(usuario);
+    localStorage.setItem('usuarioActual', JSON.stringify(usuario));
+    localStorage.setItem('idUsuario', String(usuario.idUsuario));
+  }
+
+  // Método para OBTENER EL USUARIO ACTUAL
   getUsuarioActual(): Usuario | null {
     return this.usuarioActual();
   }
@@ -65,7 +63,7 @@ export class AuthService {
     return parseInt(localStorage.getItem('idUsuario') || '1');
   }
 
-  // ✅ MÉTODO PARA VERIFICAR PERMISOS
+  // Método para VERIFICAR PERMISOS
   tienePermiso(permiso: string): boolean {
     const usuario = this.usuarioActual();
     if (!usuario) return false;
@@ -106,26 +104,4 @@ export class AuthService {
     const usuario = this.usuarioActual();
     return usuario ? [usuario.rol] : [];
   }
-
-  buscarUsuario(username: string): Usuario | undefined {
-  return this.usuarios.find(u => u.nombreUsuario === username);
-}
-
-// Cambiar contraseña de un usuario
-cambiarPassword(username: string, nuevaPassword: string): boolean {
-  const usuario = this.usuarios.find(u => u.nombreUsuario === username);
-  if (!usuario) return false;
-  
-  usuario.contraseña = nuevaPassword;
-  
-  // Si es el usuario actual, actualizar la sesión
-  const actual = this.usuarioActual();
-  if (actual && actual.nombreUsuario === username) {
-    const usuarioActualizado = { ...actual, contraseña: nuevaPassword };
-    this.usuarioActual.set(usuarioActualizado);
-    localStorage.setItem('usuarioActual', JSON.stringify(usuarioActualizado));
-  }
-  
-  return true;
-}
 }

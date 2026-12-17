@@ -6,7 +6,7 @@
 
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat&logo=openjdk&logoColor=white)](https://www.java.com/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-6DB33F?style=flat&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![Angular](https://img.shields.io/badge/Angular-19-DD0031?style=flat&logo=angular&logoColor=white)](https://angular.io/)
+[![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=flat&logo=angular&logoColor=white)](https://angular.io/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](#licencia)
@@ -59,7 +59,7 @@ Controller  →  Service  →  Repository  →  Entity (JPA)
 - MySQL Connector/J
 
 **Frontend**
-- Angular 19
+- Angular 21
 - TypeScript
 - HTML5 / CSS3
 - Angular Router con Guards (autenticación y permisos)
@@ -172,8 +172,19 @@ El sistema gestiona, entre otras, las siguientes entidades principales:
 
 ## Seguridad
 
-- Las contraseñas y credenciales de base de datos se gestionan mediante variables de entorno, no quedan expuestas en el código fuente.
-- El acceso a las rutas del frontend está protegido mediante **Guards** de Angular (`auth.guard.ts`, `permisos.guard.ts`), restringiendo el acceso según el estado de sesión y el rol del usuario.
+- El inicio de sesión se valida en el backend (`POST /api/auth/login`) contra la base de datos, no en el navegador.
+- Las contraseñas se guardan como hash **BCrypt** y la API nunca las devuelve.
+- Las credenciales de la base de datos se configuran con las variables de entorno `DB_USERNAME` y `DB_PASSWORD`.
+- Las pantallas del panel se protegen con **Guards** de Angular según la sesión y el rol del usuario.
+
+**Pendiente:** los demás endpoints de la API todavía no exigen un token de sesión. El siguiente paso es agregar Spring Security con JWT y validar los roles también en el backend.
+
+### Usuarios de prueba
+
+El script de la base de datos crea cinco usuarios de demostración, todos con la contraseña `FerreDemo2026`:
+`Administrador`, `Gerente`, `Vendedor`, `AsistenteCompra` y `Almacenero`.
+
+Si ya tenías la base de datos creada con una versión anterior, elimínala y ejecuta de nuevo `database/script_FerrePueblo.sql` (se pierden los datos que hayas cargado): las contraseñas antiguas, sin cifrar, ya no funcionan.
 
 ## Autor
 

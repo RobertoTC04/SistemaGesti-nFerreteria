@@ -187,11 +187,12 @@ INSERT INTO tipo_pago VALUES(null, 'TRANSFERENCIA', 'Transferencia bancaria');
 INSERT INTO tipo_pago VALUES(null, 'YAPE', 'Pago con Yape');
 
 -- Usuario (admin)
-INSERT INTO usuario VALUES(null, 'Administrador', '123','Juan', 'Perez','admin@ferrepueblo.com', 'ADMINISTRADOR');
-INSERT INTO usuario VALUES(null, 'Gerente', '123','Jose', 'Aguilar','gerente@ferrepueblo.com', 'GERENTE');
-INSERT INTO usuario VALUES(null, 'Vendedor', '123', 'Pedro', 'Garcia', 'vendedor@ferrepueblo.com', 'VENDEDOR');
-INSERT INTO usuario VALUES(null, 'AsistenteCompra', '123', 'Maria', 'Alvarado', 'asistente@ferrepueblo.com', 'ASISTENTE_COMPRA');
-INSERT INTO usuario VALUES(null, 'Almacenero', '123', 'Luis', 'Ramirez', 'almacenero@ferrepueblo.com', 'ALMACENERO');
+-- Contraseñas guardadas como hash BCrypt. Ver usuarios de prueba en el README.
+INSERT INTO usuario VALUES(null, 'Administrador', '$2a$10$D3qj6MdhtR8.n6IOZwq07uHxLodgMGbUV0fKIiQZ0k3xnD2mJAmI.','Juan', 'Perez','admin@ferrepueblo.com', 'ADMINISTRADOR');
+INSERT INTO usuario VALUES(null, 'Gerente', '$2a$10$4qOqq9uoXgAYpnj504hj3u7B33WHaglNeN6sTXA0kMHQV5IbrTEQO','Jose', 'Aguilar','gerente@ferrepueblo.com', 'GERENTE');
+INSERT INTO usuario VALUES(null, 'Vendedor', '$2a$10$Whjw368sZBGnVmogNNlggualYSzDWGwp9T6dgPh9VWollc32oP5MC', 'Pedro', 'Garcia', 'vendedor@ferrepueblo.com', 'VENDEDOR');
+INSERT INTO usuario VALUES(null, 'AsistenteCompra', '$2a$10$jN6mIT/TSRJeoQg/AhGXt.ErYEfAineZwV2zahdxEkvnmR1piRkfy', 'Maria', 'Alvarado', 'asistente@ferrepueblo.com', 'ASISTENTE_COMPRA');
+INSERT INTO usuario VALUES(null, 'Almacenero', '$2a$10$2EVVzVAoXAZQBHaTQNFEDOjuchRpWp/A4j2WkxG0r7.qnHFCJLJba', 'Luis', 'Ramirez', 'almacenero@ferrepueblo.com', 'ALMACENERO');
 
 -- Cliente
 INSERT INTO cliente VALUES(null, '12345678', 'Juan', 'Lopez', '987654321', 'juan@email.com');

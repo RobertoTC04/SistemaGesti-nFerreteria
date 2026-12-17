@@ -97,6 +97,10 @@
                 [(ngModel)]="password"
                 placeholder="Contraseña">
 
+            <p *ngIf="errorMessage" role="alert" style="color: #c62828; text-align: center;">
+                {{ errorMessage }}
+            </p>
+
             
 
             <button
