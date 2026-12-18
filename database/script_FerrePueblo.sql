@@ -1,4 +1,5 @@
 CREATE DATABASE ferreteria_bd;
+USE ferreteria_bd;
 
 
 CREATE TABLE usuario (
