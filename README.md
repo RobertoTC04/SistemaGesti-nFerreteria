@@ -112,8 +112,19 @@ docs/img/     Capturas
 
 ## Seguridad
 
-- Las rutas del panel se protegen con **Guards** de Angular según la sesión y el rol.
-- El inicio de sesión de esta versión es de demostración, con usuarios de prueba.
+- El inicio de sesión se valida en el backend (`POST /api/auth/login`) contra la base de datos, no en el navegador.
+- Las contraseñas se guardan como hash **BCrypt** y la API nunca las devuelve.
+- Las credenciales de la base de datos se configuran con las variables de entorno `DB_USERNAME` y `DB_PASSWORD`.
+- Las pantallas del panel se protegen con **Guards** de Angular según la sesión y el rol del usuario.
+
+**Pendiente:** los demás endpoints de la API todavía no exigen un token de sesión. El siguiente paso es agregar Spring Security con JWT y validar los roles también en el backend.
+
+### Usuarios de prueba
+
+El script de la base de datos crea cinco usuarios de demostración, todos con la contraseña `FerreDemo2026`:
+`Administrador`, `Gerente`, `Vendedor`, `AsistenteCompra` y `Almacenero`.
+
+Si ya tenías la base de datos creada con una versión anterior, elimínala y ejecuta de nuevo `database/script_FerrePueblo.sql` (se pierden los datos que hayas cargado): las contraseñas antiguas, sin cifrar, ya no funcionan.
 
 ## Autor
 
